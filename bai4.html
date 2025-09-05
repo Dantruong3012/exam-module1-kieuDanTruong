@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 4 - OOP</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h2>Danh sách công nhân</h2>
+  <div id="information"></div>
+
+  <script>
+
+    class Person {
+      constructor(stt, name, dateOfBirth, address, wages, position) {
+        this.stt = stt;
+        this.name = name;
+        this.dateOfBirth = dateOfBirth;
+        this.address = address;
+        this.wages = wages;
+        this.position = position;
+      }
+
+      toTableRow() {
+        return `
+          <tr>
+            <td>${this.stt}</td>
+            <td>${this.name}</td>
+            <td>${this.dateOfBirth}</td>
+            <td>${this.address}</td>
+            <td>${this.wages.toLocaleString()} VND</td>
+            <td>${this.position}</td>
+          </tr>
+        `;
+      }
+    }
+
+    class WorkerList {
+      constructor() {
+        this.workers = [];
+      }
+
+      addWorker(worker) {
+        this.workers.push(worker);
+      }
+
+      removeWorker(stt) {
+        this.workers = this.workers.filter(w => w.stt !== stt);
+      }
+
+      renderTable() {
+        let html = `
+          <table>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Ngày sinh</th>
+              <th>Địa chỉ</th>
+              <th>Lương</th>
+              <th>Chức vụ</th>
+            </tr>
+        `;
+        this.workers.forEach(worker => {
+          html += worker.toTableRow();
+        });
+        html += "</table>";
+        return html;
+      }
+    }
+
+    const workerList = new WorkerList();
+    workerList.addWorker(new Person(1, "Nguyễn Văn A", "1990-01-15", "Hà Nội", 8000000, "Tổ trưởng"));
+    workerList.addWorker(new Person(2, "Trần Thị B", "1992-06-22", "Hải Phòng", 7000000, "Công nhân"));
+    workerList.addWorker(new Person(3, "Lê Văn C", "1995-09-10", "Đà Nẵng", 7500000, "Công nhân"));
+    workerList.addWorker(new Person(4, "Phạm Văn D", "1998-12-05", "Hồ Chí Minh", 8500000, "Quản lý"));
+    workerList.addWorker(new Person(5, "Đỗ Thị E", "1993-03-20", "Nam Định", 7200000, "Công nhân"));
+
+    document.getElementById("information").innerHTML = workerList.renderTable();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2</title>
+</head>
+<body>
+    <script>
+        function isPerfectNumber(n){
+            let sum =0;
+            for (let i = 0; i<n; i++){
+                if(n % i === 0){
+                    sum += i
+                }
+            }
+            return sum === n;
+        }
+        function checkNumber(a, b){
+          return [isPerfectNumber(a), isPerfectNumber(b)]
+        }
+        console.log(checkNumber(6, 9));
+    </script>
+</body>
+</html>
